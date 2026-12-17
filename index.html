@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>入社試験｜総合テスト（全4部構成）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .blank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.1rem 0.5rem;
+      margin: 0 0.15rem;
+      border-radius: 0.375rem;
+      border-bottom: 2px solid #4f46e5;
+      background-color: #eef2ff;
+      color: #4338ca;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .blank-pill:hover {
+      background-color: #e0e7ff;
+    }
+    .blank-pill.answered {
+      background-color: #e0e7ff;
+      border-bottom-color: #4338ca;
+      color: #3730a3;
+    }
+    .blank-pill.correct {
+      background-color: #dcfce7;
+      border-bottom-color: #16a34a;
+      color: #15803d;
+    }
+    .blank-pill.incorrect {
+      background-color: #fee2e2;
+      border-bottom-color: #dc2626;
+      color: #b91c1c;
+    }
+    .choice-btn {
+      transition: all 0.15s ease;
+    }
+    .question-card.highlight-flash {
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.4);
+    }
+    .blank-slot {
+      min-width: 7.5rem;
+      transition: all 0.15s ease;
+    }
+    .blank-slot:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+    .option-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .option-card:active {
+      transform: scale(0.98);
+    }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    .t-account-border {
+      border-color: #334155;
+    }
+    @media (max-width: 640px) {
+      .inline-answer-input, .blank-slot {
+        min-width: 6.5rem;
+        max-width: 9.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-16">
+  <!-- Sticky Top Navigation & Progress Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+            <i class="fa-solid fa-file-signature"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">入社試験 総合問題</span>
+              <span class="text-[11px] text-slate-400 hidden sm:inline">第1問〜第4問</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-tight">総合適性・基礎学力・適正検査試験</h1>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Global Progress & Section Jump Links -->
+      <div id="examHeaderNav" class="mt-3 pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs font-semibold">
+          <a href="#sec-q1" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 whitespace-nowrap transition">第1問 漢字・読み(19)</a>
+          <a href="#sec-q2" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 whitespace-nowrap transition">第2問 経営理念(6)</a>
+          <a href="#sec-q3" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 whitespace-nowrap transition">第3問 簿記(11)</a>
+          <a href="#sec-q4" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 whitespace-nowrap transition">第4問 適正検査(3)</a>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="globalProgressLabel" class="text-xs font-medium text-slate-600 tabular-nums">全体進捗: 0 / 39 項目</span>
+          <div class="w-24 sm:w-28 h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="globalProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="globalProgressPercent" class="text-xs font-bold text-indigo-600 tabular-nums w-8 text-right">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:px-6 sm:py-8 space-y-10">
+
+    <!-- Completion Page (Shown after grading button is clicked) -->
+    <section id="completionPage" class="hidden bg-white rounded-3xl shadow-lg border border-slate-200 p-8 sm:p-12 text-center space-y-8">
+      <div class="mx-auto w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl shadow-inner">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div class="space-y-3 max-w-xl mx-auto">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+          試験完了
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">お疲れ様でした。</h2>
+        <p id="completionSubtitle" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          ご回答ありがとうございました。すべての採点・回答の確定が完了しました。
+        </p>
+      </div>
+
+      <div class="max-w-lg mx-auto bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <span class="text-xs sm:text-sm font-semibold text-slate-600">総合スコア（第1問〜第3問）</span>
+          <span id="completionTotalScore" class="text-xl sm:text-2xl font-extrabold text-indigo-600 tabular-nums">0 / 36点</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="bg-white rounded-xl p-2.5 border border-slate-200">
+            <div class="text-slate-500">第1問 漢字</div>
+            <div id="completionSubQ1" class="font-bold text-slate-900 text-sm mt-0.5 tabular-nums">- / 19</div>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border border-slate-200">
+            <div class="text-slate-500">第2問 理念</div>
+            <div id="completionSubQ2" class="font-bold text-slate-900 text-sm mt-0.5 tabular-nums">- / 6</div>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border border-slate-200">
+            <div class="text-slate-500">第3問 簿記</div>
+            <div id="completionSubQ3" class="font-bold text-slate-900 text-sm mt-0.5 tabular-nums">- / 11</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button id="completionReviewBtn" type="button" class="px-5 py-2.5 text-sm font-semibold rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">
+          <i class="fa-solid fa-magnifying-glass mr-1.5"></i>回答・解説を確認する
+        </button>
+      </div>
+    </section>
+
+    <div id="examContent" class="space-y-10">
+
+    <!-- Unified Result Banner (Shown after full grading) -->
+    <section id="unifiedResultBanner" class="hidden bg-white rounded-2xl shadow-md border-2 border-indigo-500 p-6 transition-all">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="flex items-start sm:items-center gap-4">
+          <div id="unifiedScoreBadge" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex flex-col items-center justify-center font-bold shrink-0 bg-indigo-100 text-indigo-800">
+            <span id="unifiedScoreNum" class="text-2xl sm:text-3xl leading-none tabular-nums">0</span>
+            <span class="text-xs opacity-80 mt-1">/ 36点</span>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-1">
+              総合採点結果（第1問〜第3問 採点対象36問 ＋ 第4問 適正検査）
+            </div>
+            <h2 id="unifiedResultTitle" class="text-xl font-bold text-slate-900">採点が完了しました</h2>
+            <p id="unifiedResultMessage" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
+          <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs">
+            <div class="px-2">
+              <div class="text-slate-500">第1問 漢字</div>
+              <div id="subScoreQ1" class="font-bold text-slate-900 text-sm mt-0.5 tabular-nums">- / 19</div>
+            </div>
+            <div class="px-2 border-x border-slate-200">
+              <div class="text-slate-500">第2問 理念</div>
+              <div id="subScoreQ2" class="font-bold text-slate-900 text-sm mt-0.5 tabular-nums">- / 6</div>
+            </div>
+            <div class="px-2">
+              <div class="text-slate-500">第3問 簿記</div>
+              <div id="subScoreQ3" class="font-bold text-slate-900 text-sm mt-0.5 tabular-nums">- / 11</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="copyAllResultBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-800 text-white hover:bg-slate-900 transition">
+              <i class="fa-regular fa-copy mr-1"></i>全結果をコピー
+            </button>
+            <button id="downloadAllCsvBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition">
+              <i class="fa-solid fa-download mr-1"></i>CSV出力
+            </button>
+            <button id="backToCompletionBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
+              <i class="fa-solid fa-flag-checkered mr-1"></i>完了ページへ
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CANDIDATE INFO: 受験者氏名入力欄 -->
+    <!-- ===================================================================== -->
+    <section id="sec-candidate" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-1.5">
+            <i class="fa-regular fa-user"></i>
+            <span>受験者情報</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 tracking-tight">お名前をご記入ください</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">回答を始める前に、フルネームを入力してください。</p>
+        </div>
+        <div class="w-full sm:w-80">
+          <label for="candidateName" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-1.5">
+            <span>氏名（フルネーム）</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 border border-rose-200">必須</span>
+          </label>
+          <input
+            type="text"
+            id="candidateName"
+            placeholder="例：山田 太郎"
+            autocomplete="name"
+            class="w-full bg-white border-2 border-slate-300 rounded-xl px-4 py-2.5 text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition shadow-sm"
+          />
+          <p id="candidateNameError" class="hidden mt-1.5 text-xs font-medium text-rose-600">採点するにはお名前（氏名）の入力が必要です。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: Question 1 (漢字・読みがな 選択式テスト) -->
+    <!-- ===================================================================== -->
+    <section id="sec-q1" class="scroll-mt-28 space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">
+              <span>第1問</span>
+              <span class="text-indigo-300">•</span>
+              <span>全19問・4択式</span>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 tracking-tight">漢字・読みがなテスト</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              1. 以下の文章の下線部分の、漢字には読みがなを、ひらがなは漢字に直しなさい。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span id="q1ProgressBadge" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 tabular-nums">
+              回答: 0 / 19 問
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-medium text-slate-600">
+            問題文の下線部をクリックすると該当設問へ移動できます。各設問で正しい選択肢（4択）を選んでください。
+          </div>
+          <div id="q1FilterControls" class="hidden flex flex-wrap gap-2">
+            <button id="q1FilterAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">
+              すべて表示 (19)
+            </button>
+            <button id="q1FilterWrongBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+              不正解のみ (<span id="q1WrongCount">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q1 Passage Context Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">問題文（クリックで該当設問へ移動）</h3>
+            <p class="text-xs text-slate-500">以下の文章の下線部分の、漢字には読みがなを、ひらがなは漢字に直しなさい。</p>
+          </div>
+          <button id="q1TogglePassageBtn" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 shrink-0">
+            折りたたむ
+          </button>
+        </div>
+        <div id="q1PassageBody" class="p-5 sm:p-6 text-sm sm:text-base leading-loose text-slate-800 space-y-3"></div>
+      </div>
+
+      <!-- Q1 Questions Container (4-Choice Cards) -->
+      <div id="q1QuestionsContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: Question 2 (経営理念・行動指針 穴埋めテスト) -->
+    <!-- ===================================================================== -->
+    <section id="sec-q2" class="scroll-mt-28 space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">
+              <span>第2問</span>
+              <span class="text-indigo-300">•</span>
+              <span>全6問</span>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 tracking-tight">経営理念・行動指針 穴埋めテスト</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              2. 以下の文章の空欄に、選択肢から該当する言葉を選択し、記入しなさい。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span id="q2ProgressBadge" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 tabular-nums">
+              回答: 0 / 6 問
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-medium text-slate-600">
+            空欄をクリックして選択状態にし、下の語群から言葉を選んでください。
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 Passage Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+        <div id="q2SentenceContainer" class="text-[15px] sm:text-lg leading-[2.6] sm:leading-[2.8] text-slate-800"></div>
+      </div>
+
+      <!-- Q2 Word Bank Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-3 border-b border-slate-100">
+          <h3 class="text-sm font-bold text-slate-900">選択肢（語群）</h3>
+          <span class="text-xs text-slate-500">※ 1つは使用しないダミー語句です（入力済み空欄をクリックで解除）</span>
+        </div>
+        <div id="q2WordBank" class="flex flex-wrap gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: Question 3 (簿記学習クイズ - 財務諸表＆仕訳マスター) -->
+    <!-- ===================================================================== -->
+    <section id="sec-q3" class="scroll-mt-28 space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">
+              <span>第3問</span>
+              <span class="text-indigo-300">•</span>
+              <span>全11問（第1部 5問 ＋ 第2部 6問）</span>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 tracking-tight">簿記問題（財務諸表の構造と基本仕訳）</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              3. 財務諸表の空欄補充および取引の仕訳を記述しなさい。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span id="q3ProgressBadge" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 tabular-nums">
+              回答: 0 / 11 問
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-medium text-slate-600">
+            第1部は適切な語句を、第2部は勘定科目と金額（半角数字）を入力してください。
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 Part 1: Financial Statements Fill-in-the-Blanks -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-6 py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-bold px-2.5 py-0.5 rounded-md">第1部</span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">財務諸表の穴埋め問題（全5問）</h3>
+          </div>
+          <span class="text-xs text-slate-500 hidden sm:inline">適切な言葉を直接入力してください</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <p class="text-sm text-slate-600">次の①〜⑤に当てはまる最も適切な言葉をそれぞれ記述しなさい。</p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Balance Sheet (貸借対照表) -->
+            <div class="flex flex-col">
+              <div class="text-center font-bold text-base sm:text-lg text-slate-800 mb-2 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-scale-balanced text-indigo-600"></i>
+                <span>貸借対照表</span>
+              </div>
+              <div class="border-2 t-account-border rounded-xl overflow-hidden flex-grow grid grid-cols-2 bg-slate-50 shadow-inner min-h-[220px]">
+                <!-- Left Side (Debit): ① -->
+                <div class="border-r-2 t-account-border p-4 flex flex-col items-center justify-center bg-blue-50/40 relative">
+                  <span class="absolute top-2 left-2 text-xs font-bold text-slate-400">借方（左側）</span>
+                  <div class="w-full max-w-[180px] space-y-2 text-center">
+                    <label for="q3-p1-1" class="block text-sm font-bold text-indigo-700">①</label>
+                    <input type="text" id="q3-p1-1" placeholder="ここに入力" class="q3-p1-input w-full bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-center font-bold text-slate-700 focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                    <div id="fb-q3-p1-1" class="text-xs font-bold hidden"></div>
+                  </div>
+                </div>
+
+                <!-- Right Side (Credit): ② & 純資産 -->
+                <div class="flex flex-col">
+                  <div class="border-b-2 t-account-border p-4 flex-1 flex flex-col items-center justify-center bg-rose-50/40 relative">
+                    <span class="absolute top-2 right-2 text-xs font-bold text-slate-400">貸方（右側）</span>
+                    <div class="w-full max-w-[180px] space-y-2 text-center">
+                      <label for="q3-p1-2" class="block text-sm font-bold text-indigo-700">②</label>
+                      <input type="text" id="q3-p1-2" placeholder="ここに入力" class="q3-p1-input w-full bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-center font-bold text-slate-700 focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                      <div id="fb-q3-p1-2" class="text-xs font-bold hidden"></div>
+                    </div>
+                  </div>
+                  <div class="p-4 h-24 flex items-center justify-center bg-slate-100">
+                    <span class="font-bold text-slate-700 text-base tracking-widest">純資産</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Income Statement (損益計算書) -->
+            <div class="flex flex-col">
+              <div class="text-center font-bold text-base sm:text-lg text-slate-800 mb-2 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-chart-line text-emerald-600"></i>
+                <span>損益計算書</span>
+              </div>
+              <div class="border-2 t-account-border rounded-xl overflow-hidden flex-grow grid grid-cols-2 bg-slate-50 shadow-inner min-h-[220px]">
+                <!-- Left Side (Debit): ③ & ⑤ -->
+                <div class="border-r-2 t-account-border flex flex-col">
+                  <div class="border-b-2 border-dashed border-slate-300 p-4 flex-1 flex flex-col items-center justify-center bg-amber-50/40 relative">
+                    <span class="absolute top-2 left-2 text-xs font-bold text-slate-400">借方（左側）</span>
+                    <div class="w-full max-w-[180px] space-y-2 text-center">
+                      <label for="q3-p1-3" class="block text-sm font-bold text-indigo-700">③</label>
+                      <input type="text" id="q3-p1-3" placeholder="ここに入力" class="q3-p1-input w-full bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-center font-bold text-slate-700 focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                      <div id="fb-q3-p1-3" class="text-xs font-bold hidden"></div>
+                    </div>
+                  </div>
+                  <div class="p-4 h-28 flex flex-col items-center justify-center bg-emerald-50/50">
+                    <div class="w-full max-w-[180px] space-y-1 text-center">
+                      <label for="q3-p1-5" class="block text-sm font-bold text-indigo-700">⑤</label>
+                      <input type="text" id="q3-p1-5" placeholder="ここに入力" class="q3-p1-input w-full bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-center font-bold text-slate-700 focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                      <div id="fb-q3-p1-5" class="text-xs font-bold hidden"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Side (Credit): ④ -->
+                <div class="p-4 flex flex-col items-center justify-center bg-teal-50/40 relative">
+                  <span class="absolute top-2 right-2 text-xs font-bold text-slate-400">貸方（右側）</span>
+                  <div class="w-full max-w-[180px] space-y-2 text-center">
+                    <label for="q3-p1-4" class="block text-sm font-bold text-indigo-700">④</label>
+                    <input type="text" id="q3-p1-4" placeholder="ここに入力" class="q3-p1-input w-full bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-center font-bold text-slate-700 focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                    <div id="fb-q3-p1-4" class="text-xs font-bold hidden"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 1 Explanation Box -->
+          <div id="q3-part1-explanation" class="hidden bg-indigo-50/80 border border-indigo-200 rounded-xl p-4 text-sm text-slate-700 space-y-2">
+            <div class="font-bold text-indigo-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-lightbulb text-amber-500"></i>
+              <span>第3問（第1部）の解説</span>
+            </div>
+            <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+              <li><strong>貸借対照表（B/S）</strong>：一定時点の財政状態を表します。左側（借方）に<strong>① 資産</strong>、右側（貸方）の上部に<strong>② 負債</strong>、下部に<strong>純資産</strong>を記載します。</li>
+              <li><strong>損益計算書（P/L）</strong>：一定期間の経営成績を表します。左側（借方）に<strong>③ 費用</strong>、右側（貸方）に<strong>④ 収益</strong>を記載し、収益が費用を上回った差額（利益）を左側の下部に<strong>⑤ 当期純利益</strong>として記載します。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 Part 2: Journal Entries -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-6 py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-bold px-2.5 py-0.5 rounded-md">第2部</span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">仕訳問題（全6問）</h3>
+          </div>
+          <span class="text-xs text-slate-500 hidden sm:inline">勘定科目と金額（半角数字）を入力してください</span>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-6" id="q3-journal-container"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: Question 4 (好みに関する適正検査) -->
+    <!-- ===================================================================== -->
+    <section id="sec-q4" class="scroll-mt-28 space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">
+              <span>第4問</span>
+              <span class="text-indigo-300">•</span>
+              <span>全3問（適正検査）</span>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 tracking-tight">好みに関する適正検査</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              4. 各設問で好きなものを順番に3つ選択してください（※採点対象外の意識・嗜好調査です）。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span id="q4ProgressBadge" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 tabular-nums">
+              回答: 0 / 3 問
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-medium text-slate-600">
+            選択肢をタップすると 1位 → 2位 → 3位 の順に登録されます（採点対象外）。
+          </div>
+        </div>
+      </div>
+
+      <div id="q4-questions-container" class="space-y-5"></div>
+
+      <div id="q4-validation-banner" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700">
+        第4問のすべての設問で1番目〜3番目まで選択してください。未完了の設問が赤く表示されています。
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIFIED BOTTOM SUBMIT / GRADE ACTION BAR -->
+    <!-- ===================================================================== -->
+    <section class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 text-center space-y-4">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900">すべての問題の回答が終わったら下のボタンを押してください</h3>
+      <p class="text-xs sm:text-sm text-slate-600">
+        第1問〜第3問（全36問）を一括で自動採点し、第4問（適正検査全3問）の回答結果とあわせて総合結果を表示します。
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+        <button id="unifiedSubmitBtn" type="button" class="w-full sm:w-auto px-8 py-4 text-base sm:text-lg font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-check-double"></i>
+          <span>総合採点・回答を確定する</span>
+        </button>
+      </div>
+    </section>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg transition-opacity duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    // =========================================================================
+    // DATA & LOGIC FOR QUESTION 1 (漢字・読みがな 選択式テスト: 19問)
+    // =========================================================================
+    const Q1_QUESTIONS = [
+      {
+        id: 1,
+        section: "見出し",
+        type: "kanji",
+        prompt: "ぎょうかいじょうほう",
+        context: "<ぎょうかいじょうほう>",
+        choices: ["業界情報", "業会情報", "業界情法", "業開情報"],
+        answer: 0,
+        explanation: "「業界情報（ぎょうかいじょうほう）」は、特定の産業や業界に関するニュース・動向を指します。"
+      },
+      {
+        id: 2,
+        section: "第1段落",
+        type: "kanji",
+        prompt: "ほじょ",
+        context: "栄養ほじょ食品",
+        choices: ["補助", "保助", "補除", "補女"],
+        answer: 0,
+        explanation: "「栄養補助食品（えいようほじょしょくひん）」の「補助」は、足りない部分を補い助けることを意味します。"
+      },
+      {
+        id: 3,
+        section: "第1段落",
+        type: "reading",
+        prompt: "活況",
+        context: "市場は活況・・・",
+        choices: ["かっきょう", "かつきょう", "かっこう", "かつこう"],
+        answer: 0,
+        explanation: "「活況（かっきょう）」は、市場や景気などに活気があり盛んな様子を表します。"
+      },
+      {
+        id: 4,
+        section: "第1段落",
+        type: "kanji",
+        prompt: "こうれいかしゃかい",
+        context: "本格的なこうれいかしゃかいが到来し",
+        choices: ["高齢化社会", "高令化社会", "高麗化社会", "好齢化社会"],
+        answer: 0,
+        explanation: "「高齢化社会（こうれいかしゃかい）」の「齢」は年齢の「齢」を用います。"
+      },
+      {
+        id: 5,
+        section: "第1段落",
+        type: "reading",
+        prompt: "到来",
+        context: "本格的な高齢化社会が到来し",
+        choices: ["とうらい", "どうらい", "とらい", "いたらい"],
+        answer: 0,
+        explanation: "「到来（とうらい）」は、その時期や場面がやって来ることを意味します。"
+      },
+      {
+        id: 6,
+        section: "第1段落",
+        type: "kanji",
+        prompt: "しこう",
+        context: "消費者の健康しこうが高まるにつれて",
+        choices: ["志向", "思考", "試行", "施行"],
+        answer: 0,
+        explanation: "「健康志向（けんこうしこう）」のように、ある方向へ気持ちが向かう場合は「志向」と書きます。"
+      },
+      {
+        id: 7,
+        section: "第1段落",
+        type: "reading",
+        prompt: "遂げて",
+        context: "順調な成長を遂げている。",
+        choices: ["とげて", "つげて", "すげて", "なげて"],
+        answer: 0,
+        explanation: "「遂げて（とげて）」は、「成し遂げる」「成長を遂げる」のように使います。"
+      },
+      {
+        id: 8,
+        section: "第1段落",
+        type: "kanji",
+        prompt: "きぼ",
+        context: "健康食品全体の市場きぼは",
+        choices: ["規模", "機模", "基模", "規摸"],
+        answer: 0,
+        explanation: "「市場規模（しじょうきぼ）」の「規模」は、物事の広がりや大きさを表します。"
+      },
+      {
+        id: 9,
+        section: "第1段落",
+        type: "kanji",
+        prompt: "ぞう",
+        context: "５年間で４２％ぞうの",
+        choices: ["増", "蔵", "造", "像"],
+        answer: 0,
+        explanation: "数量や割合が増えることを表す接尾語は「増（ぞう）」です。"
+      },
+      {
+        id: 10,
+        section: "第1段落",
+        type: "kanji",
+        prompt: "きゅうせいちょう",
+        context: "４２％増のきゅうせいちょうである。",
+        choices: ["急成長", "急成張", "級成長", "究成長"],
+        answer: 0,
+        explanation: "「急成長（きゅうせいちょう）」は、急速に成長することを指します。"
+      },
+      {
+        id: 11,
+        section: "第2段落",
+        type: "kanji",
+        prompt: "こじん",
+        context: "◎こじんのニーズに応えた",
+        choices: ["個人", "古人", "故人", "小人"],
+        answer: 0,
+        explanation: "「個人（こじん）」は一人ひとりの人を指します（「故人」は亡くなった人のこと）。"
+      },
+      {
+        id: 12,
+        section: "第2段落",
+        type: "reading",
+        prompt: "応えた",
+        context: "個人のニーズに応えたサプリメント",
+        choices: ["こたえた", "おうえた", "かなえた", "そなえた"],
+        answer: 0,
+        explanation: "期待や要望に添うという意味の「応える」は「こたえる」と読みます。"
+      },
+      {
+        id: 13,
+        section: "第2段落",
+        type: "kanji",
+        prompt: "はんばい",
+        context: "サプリメントをはんばい・・・",
+        choices: ["販売", "反売", "販買", "半売"],
+        answer: 0,
+        explanation: "商品を売ることは「販売（はんばい）」と書きます。"
+      },
+      {
+        id: 14,
+        section: "第2段落",
+        type: "kanji",
+        prompt: "こきゃく",
+        context: "Ｍクリニックはこきゃくの体調に合った",
+        choices: ["顧客", "固客", "個客", "古客"],
+        answer: 0,
+        explanation: "商品やサービスを利用する相手・お得意様は「顧客（こきゃく）」と書きます。"
+      },
+      {
+        id: 15,
+        section: "第2段落",
+        type: "kanji",
+        prompt: "つうしん",
+        context: "サプリメントをつうしんはんばいするサービスを始めた。",
+        choices: ["通信", "通新", "通心", "痛信"],
+        answer: 0,
+        explanation: "「通信販売（つうしんはんばい）」の「通信」です。"
+      },
+      {
+        id: 16,
+        section: "第3段落",
+        type: "kanji",
+        prompt: "にんち",
+        context: "◎にんち度の低いサプリメント専門店は",
+        choices: ["認知", "認地", "任知", "人知"],
+        answer: 0,
+        explanation: "「認知度（にんちど）」は、世間や消費者にどれだけ知られているかの度合いです。"
+      },
+      {
+        id: 17,
+        section: "第3段落",
+        type: "kanji",
+        prompt: "こきゃくかくほ",
+        context: "こきゃくかくほのために",
+        choices: ["顧客確保", "顧客格保", "固客確保", "顧客覚保"],
+        answer: 0,
+        explanation: "「顧客確保（こきゃくかくほ）」は、顧客をしっかりとつかみ維持することを指します。"
+      },
+      {
+        id: 18,
+        section: "第3段落",
+        type: "reading",
+        prompt: "好立地",
+        context: "好立地が必要で",
+        choices: ["こうりっち", "こうりつち", "よきりっち", "すきりっち"],
+        answer: 0,
+        explanation: "「好立地（こうりっち）」は、交通の便や人通りなど場所の条件が良いことを指します。"
+      },
+      {
+        id: 19,
+        section: "第3段落",
+        type: "kanji",
+        prompt: "かいたく",
+        context: "自社だけでは物件かいたくが困難と判断した。",
+        choices: ["開拓", "開卓", "改拓", "快拓"],
+        answer: 0,
+        explanation: "新しい物件や市場などを切り開いて見つけ出すことは「開拓（かいたく）」と書きます。"
+      }
+    ];
+
+    const q1State = {
+      quizItems: [],
+      userAnswers: {}, // { [id]: chosenIndex }
+      graded: false,
+      filterMode: "all", // 'all' | 'wrong'
+      passageCollapsed: false
+    };
+
+    function q1ShuffleChoices(items) {
+      return items.map(q => {
+        const indexed = q.choices.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+        for (let i = indexed.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+        }
+        return {
+          ...q,
+          shuffledChoices: indexed.map(x => x.text),
+          correctIdx: indexed.findIndex(x => x.isCorrect)
+        };
+      });
+    }
+
+    function q1IsCorrect(qId) {
+      const q = q1State.quizItems.find(item => item.id === qId);
+      if (!q) return false;
+      const chosen = q1State.userAnswers[qId];
+      return chosen !== undefined && chosen === q.correctIdx;
+    }
+
+    function q1GetUserAnswerText(qId) {
+      const q = q1State.quizItems.find(item => item.id === qId);
+      if (!q) return "";
+      const chosen = q1State.userAnswers[qId];
+      return chosen !== undefined ? q.shuffledChoices[chosen] : "";
+    }
+
+    function q1GetCorrectAnswerText(qId) {
+      const q = q1State.quizItems.find(item => item.id === qId);
+      if (!q) return "";
+      return q.shuffledChoices[q.correctIdx];
+    }
+
+    function q1CountAnswered() {
+      return Object.keys(q1State.userAnswers).length;
+    }
+
+    function q1PillHtml(id) {
+      const q = q1State.quizItems.find(item => item.id === id);
+      const chosen = q1State.userAnswers[id];
+      const hasChosen = chosen !== undefined;
+      let cls = "blank-pill";
+      let label = `(${id}) ${q.prompt}`;
+
+      if (hasChosen) {
+        const chosenText = q.shuffledChoices[chosen];
+        if (q1State.graded) {
+          cls += chosen === q.correctIdx ? " correct" : " incorrect";
+        } else {
+          cls += " answered";
+        }
+        label = `(${id}) ${chosenText}`;
+      }
+      return `<button type="button" data-q1-jump="${id}" class="${cls}" title="問${id}へ移動">${label}</button>`;
+    }
+
+    function q1RenderPassage() {
+      const el = document.getElementById("q1PassageBody");
+      if (!el) return;
+      el.innerHTML = `
+        <p class="font-semibold text-slate-900">&lt;${q1PillHtml(1)}&gt;</p>
+        <p>
+          ◎栄養${q1PillHtml(2)}食品の市場は${q1PillHtml(3)}・・・本格的な${q1PillHtml(4)}が${q1PillHtml(5)}し、
+          消費者の健康${q1PillHtml(6)}が高まるにつれて、健康食品市場は順調な成長を${q1PillHtml(7)}いる。
+          健康食品全体の市場${q1PillHtml(8)}は、２０００〜２００５年までの５年間で４２％${q1PillHtml(9)}の${q1PillHtml(10)}である。
+        </p>
+        <p>
+          ◎${q1PillHtml(11)}のニーズに${q1PillHtml(12)}サプリメントを${q1PillHtml(13)}・・・
+          Ｍクリニックは${q1PillHtml(14)}の体調に合ったサプリメントを${q1PillHtml(15)}はんばいするサービスを始めた。
+        </p>
+        <p>
+          ◎${q1PillHtml(16)}度の低いサプリメント専門店は、${q1PillHtml(17)}のために、${q1PillHtml(18)}が必要で、
+          自社だけでは物件${q1PillHtml(19)}が困難と判断した。
+        </p>
+      `;
+
+      el.querySelectorAll("[data-q1-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = Number(btn.getAttribute("data-q1-jump"));
+          if (q1State.filterMode === "wrong") {
+            q1State.filterMode = "all";
+            q1RenderQuestions();
+            q1UpdateFilterButtons();
+          }
+          const card = document.getElementById(`q1-card-${targetId}`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            card.classList.add("highlight-flash");
+            setTimeout(() => card.classList.remove("highlight-flash"), 900);
+          }
+        });
+      });
+    }
+
+    function q1UpdateFilterButtons() {
+      const allBtn = document.getElementById("q1FilterAllBtn");
+      const wrongBtn = document.getElementById("q1FilterWrongBtn");
+      if (!allBtn || !wrongBtn) return;
+      if (q1State.filterMode === "all") {
+        allBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition";
+        wrongBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition";
+      } else {
+        allBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition";
+        wrongBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white transition";
+      }
+    }
+
+    function q1RenderQuestions() {
+      const container = document.getElementById("q1QuestionsContainer");
+      if (!container) return;
+      const itemsToShow = q1State.filterMode === "wrong" && q1State.graded
+        ? q1State.quizItems.filter(q => q1State.userAnswers[q.id] !== q.correctIdx)
+        : q1State.quizItems;
+
+      if (itemsToShow.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-600 text-sm sm:text-base">
+            不正解の問題はありません。全問正解です！
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = itemsToShow.map(q => {
+        const chosen = q1State.userAnswers[q.id];
+        const hasChosen = chosen !== undefined;
+        const showFeedback = q1State.graded;
+        const isCorrect = hasChosen && chosen === q.correctIdx;
+
+        const typeBadge = q.type === "kanji"
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">ひらがな → 漢字</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">漢字 → 読みがな</span>';
+
+        let statusBadge = "";
+        if (showFeedback) {
+          statusBadge = isCorrect
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">正解</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">不正解</span>';
+        }
+
+        const labels = ["A", "B", "C", "D"];
+        const choicesHtml = q.shuffledChoices.map((choiceText, idx) => {
+          const isSelected = chosen === idx;
+          const isRightChoice = idx === q.correctIdx;
+          let btnCls = "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-800";
+          let markerCls = "border-slate-300 text-slate-500";
+
+          if (showFeedback) {
+            if (isRightChoice) {
+              btnCls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+              markerCls = "border-emerald-600 bg-emerald-600 text-white";
+            } else if (isSelected && !isRightChoice) {
+              btnCls = "border-rose-400 bg-rose-50 text-rose-900";
+              markerCls = "border-rose-500 bg-rose-500 text-white";
+            } else {
+              btnCls = "border-slate-200 bg-slate-50/70 text-slate-500";
+            }
+          } else if (isSelected) {
+            btnCls = "border-indigo-600 bg-indigo-50 text-indigo-950 font-semibold ring-1 ring-indigo-600";
+            markerCls = "border-indigo-600 bg-indigo-600 text-white";
+          }
+
+          return `
+            <button
+              type="button"
+              data-q1-qid="${q.id}"
+              data-q1-cidx="${idx}"
+              class="choice-btn w-full text-left px-3.5 py-3 rounded-xl border ${btnCls} flex items-center gap-3"
+            >
+              <span class="w-6 h-6 rounded-full border text-xs font-bold flex items-center justify-center shrink-0 ${markerCls}">
+                ${labels[idx]}
+              </span>
+              <span class="text-sm sm:text-base">${choiceText}</span>
+            </button>
+          `;
+        }).join("");
+
+        const feedbackHtml = showFeedback ? `
+          <div class="mt-3 p-3.5 rounded-xl text-xs sm:text-sm ${isCorrect ? "bg-emerald-50 border border-emerald-200 text-emerald-900" : "bg-rose-50 border border-rose-200 text-rose-900"}">
+            <p class="font-bold mb-0.5">正解：${q.shuffledChoices[q.correctIdx]}</p>
+            <p class="opacity-90 leading-relaxed">${q.explanation}</p>
+          </div>
+        ` : "";
+
+        return `
+          <article id="q1-card-${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm transition-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">問 ${q.id}</span>
+                <span class="text-xs text-slate-500 font-medium">${q.section}</span>
+                ${typeBadge}
+              </div>
+              ${statusBadge}
+            </div>
+
+            <div class="mb-4">
+              <p class="text-xs text-slate-500 mb-1">文脈：${q.context}</p>
+              <p class="text-base sm:text-lg font-bold text-slate-900">
+                「<span class="underline decoration-indigo-500 decoration-2 underline-offset-4 px-0.5">${q.prompt}</span>」の正しい${q.type === "kanji" ? "漢字" : "読みがな"}はどれですか？
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${choicesHtml}
+            </div>
+
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (q1State.graded) return;
+          const qid = Number(btn.getAttribute("data-q1-qid"));
+          const cidx = Number(btn.getAttribute("data-q1-cidx"));
+          q1State.userAnswers[qid] = cidx;
+          updateAllProgress();
+          q1RenderPassage();
+          q1RenderQuestions();
+        });
+      });
+    }
+
+    function gradeQ1(silent = false) {
+      q1State.graded = true;
+      const score = q1State.quizItems.filter(q => q1State.userAnswers[q.id] === q.correctIdx).length;
+      const wrongCount = q1State.quizItems.length - score;
+      const wrongEl = document.getElementById("q1WrongCount");
+      if (wrongEl) wrongEl.textContent = wrongCount;
+      const filterControls = document.getElementById("q1FilterControls");
+      if (filterControls) filterControls.classList.remove("hidden");
+      q1UpdateFilterButtons();
+      q1RenderPassage();
+      q1RenderQuestions();
+      if (!silent) {
+        showToast(`第1問の採点完了: ${score} / ${q1State.quizItems.length} 問正解`);
+      }
+      return score;
+    }
+
+    // =========================================================================
+    // DATA & LOGIC FOR QUESTION 2 (経営理念・行動指針 穴埋めテスト: 6問)
+    // =========================================================================
+    const Q2_SENTENCE_PARTS = [
+      { type: "text", content: "私たちは、" },
+      { type: "blank", id: 0, answer: "プロ意識" },
+      { type: "text", content: "に徹し、常に" },
+      { type: "blank", id: 1, answer: "自己啓発" },
+      { type: "text", content: "に努め、より高度の" },
+      { type: "blank", id: 2, answer: "専門的知識" },
+      { type: "text", content: "を身につけ、その" },
+      { type: "blank", id: 3, answer: "言動" },
+      { type: "text", content: "を通して、関与先企業の" },
+      { type: "blank", id: 4, answer: "永続的発展" },
+      { type: "text", content: "に貢献するとともに、自己の" },
+      { type: "blank", id: 5, answer: "人間的成長" },
+      { type: "text", content: "を志向する。" }
+    ];
+
+    const Q2_INITIAL_CHOICES = [
+      "自己啓発",
+      "専門的知識",
+      "プロ意識",
+      "地域社会",
+      "言動",
+      "人間的成長",
+      "永続的発展"
+    ];
+
+    const Q2_BLANKS = Q2_SENTENCE_PARTS.filter(p => p.type === "blank");
+
+    const q2State = {
+      userAnswers: [null, null, null, null, null, null],
+      activeSlotIndex: 0,
+      graded: false,
+      shuffledChoices: []
+    };
+
+    function q2CountAnswered() {
+      return q2State.userAnswers.filter(v => v !== null).length;
+    }
+
+    function q2RenderSentence() {
+      const container = document.getElementById("q2SentenceContainer");
+      container.innerHTML = "";
+
+      Q2_SENTENCE_PARTS.forEach(part => {
+        if (part.type === "text") {
+          container.appendChild(document.createTextNode(part.content));
+        } else if (part.type === "blank") {
+          const idx = part.id;
+          const currentVal = q2State.userAnswers[idx];
+          const isActive = !q2State.graded && q2State.activeSlotIndex === idx;
+          const isCorrect = currentVal === part.answer;
+
+          const wrapper = document.createElement("span");
+          wrapper.className = "inline-flex items-baseline flex-wrap gap-1 mx-1";
+
+          const parenOpen = document.createElement("span");
+          parenOpen.className = "text-slate-400 text-sm select-none";
+          parenOpen.textContent = "（";
+          wrapper.appendChild(parenOpen);
+
+          const numBadge = document.createElement("span");
+          numBadge.className = "text-[11px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded select-none";
+          numBadge.textContent = idx + 1;
+          wrapper.appendChild(numBadge);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.addEventListener("click", () => {
+            if (q2State.graded) return;
+            if (q2State.userAnswers[idx] !== null) {
+              q2State.userAnswers[idx] = null;
+              q2State.activeSlotIndex = idx;
+              q2RenderSentence();
+              q2RenderWordBank();
+              updateAllProgress();
+            } else {
+              q2State.activeSlotIndex = idx;
+              q2RenderSentence();
+            }
+          });
+
+          let slotStyle = "blank-slot inline-flex items-center justify-center px-3 py-1 text-sm sm:text-base rounded-lg border leading-normal select-none ";
+          if (q2State.graded) {
+            slotStyle += isCorrect
+              ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold"
+              : "border-rose-400 bg-rose-50 text-rose-900 font-medium";
+          } else if (isActive) {
+            slotStyle += currentVal
+              ? "border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold ring-2 ring-indigo-500/20"
+              : "border-indigo-500 bg-indigo-50/60 text-indigo-600 ring-2 ring-indigo-500/20";
+          } else if (currentVal) {
+            slotStyle += "border-slate-400 bg-slate-50 text-slate-900 font-semibold hover:border-indigo-400";
+          } else {
+            slotStyle += "border-dashed border-slate-300 bg-white text-slate-400 hover:border-slate-400";
+          }
+
+          btn.className = slotStyle;
+          btn.textContent = currentVal ? currentVal : "選択してください";
+          wrapper.appendChild(btn);
+
+          const parenClose = document.createElement("span");
+          parenClose.className = "text-slate-400 text-sm select-none";
+          parenClose.textContent = "）";
+          wrapper.appendChild(parenClose);
+
+          if (q2State.graded) {
+            const badge = document.createElement("span");
+            badge.className = isCorrect
+              ? "text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md"
+              : "text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md";
+            badge.textContent = isCorrect ? "✓ 正解" : `✗ 正解: ${part.answer}`;
+            wrapper.appendChild(badge);
+          }
+
+          container.appendChild(wrapper);
+        }
+      });
+    }
+
+    function q2RenderWordBank() {
+      const bank = document.getElementById("q2WordBank");
+      bank.innerHTML = "";
+
+      q2State.shuffledChoices.forEach(word => {
+        const isUsed = q2State.userAnswers.includes(word);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isUsed || q2State.graded;
+        btn.addEventListener("click", () => {
+          if (q2State.graded) return;
+          let targetIdx = q2State.activeSlotIndex;
+          if (targetIdx === null || q2State.userAnswers[targetIdx] !== null) {
+            targetIdx = q2State.userAnswers.findIndex(v => v === null);
+          }
+          if (targetIdx !== -1) {
+            q2State.userAnswers[targetIdx] = word;
+            const nextEmpty = q2State.userAnswers.findIndex(v => v === null);
+            q2State.activeSlotIndex = nextEmpty !== -1 ? nextEmpty : null;
+            q2RenderSentence();
+            q2RenderWordBank();
+            updateAllProgress();
+          }
+        });
+
+        let btnClass = "px-4 py-2 text-sm font-semibold rounded-xl border transition select-none ";
+        if (isUsed) {
+          btnClass += "border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed line-through";
+        } else if (q2State.graded) {
+          btnClass += "border-slate-200 bg-slate-50 text-slate-400 cursor-default";
+        } else {
+          btnClass += "border-slate-300 bg-white text-slate-800 hover:border-indigo-500 hover:bg-indigo-50 hover:text-indigo-700 shadow-sm cursor-pointer";
+        }
+
+        btn.className = btnClass;
+        btn.textContent = word;
+        bank.appendChild(btn);
+      });
+    }
+
+    function gradeQ2(silent = false) {
+      q2State.graded = true;
+      q2State.activeSlotIndex = null;
+      q2RenderSentence();
+      q2RenderWordBank();
+      const score = Q2_BLANKS.filter(b => q2State.userAnswers[b.id] === b.answer).length;
+      if (!silent) {
+        showToast(`第2問の採点完了: ${score} / ${Q2_BLANKS.length} 問正解`);
+      }
+      return score;
+    }
+
+    // =========================================================================
+    // DATA & LOGIC FOR QUESTION 3 (簿記問題: 第1部 5問 + 第2部 6問 = 11問)
+    // =========================================================================
+    const q3State = {
+      graded: false
+    };
+
+    const Q3_PART1_ANSWERS = {
+      "q3-p1-1": "資産",
+      "q3-p1-2": "負債",
+      "q3-p1-3": "費用",
+      "q3-p1-4": "収益",
+      "q3-p1-5": "当期純利益"
+    };
+
+    const Q3_JOURNAL_QUESTIONS = [
+      {
+        id: 1,
+        text: "商品10,000円を現金で販売した。",
+        initialRows: 1,
+        debit: [{ validAccounts: ["現金"], amount: 10000 }],
+        credit: [{ validAccounts: ["売上"], amount: 10000 }],
+        sampleAnswer: "（借方）現金 10,000円 ／ （貸方）売上 10,000円",
+        explanation: "商品を販売したときは収益である「売上」を貸方に記入し、代金として現金を受け取ったため資産の増加として「現金」を借方に記入します。"
+      },
+      {
+        id: 2,
+        text: "掛で材料を5,000円仕入れた。",
+        initialRows: 1,
+        debit: [{ validAccounts: ["仕入", "材料"], amount: 5000 }],
+        credit: [{ validAccounts: ["買掛金"], amount: 5000 }],
+        sampleAnswer: "（借方）仕入（または材料） 5,000円 ／ （貸方）買掛金 5,000円",
+        explanation: "三分法（商業簿記）では「仕入」、工業簿記では「材料」を借方に記入します。代金を「掛（あとで支払う約束）」としたため、負債の増加として「買掛金」を貸方に記入します。"
+      },
+      {
+        id: 3,
+        text: "給料7,000円を普通預金から支払った。なお、社会保険料2,000円、源泉所得税1,000円を控除した後の金額である。",
+        initialRows: 3,
+        debit: [{ validAccounts: ["給料"], amount: 10000 }],
+        credit: [
+          { validAccounts: ["普通預金"], amount: 7000 },
+          { validAccounts: ["社会保険料預り金", "預り金"], amount: 2000 },
+          { validAccounts: ["所得税預り金", "預り金"], amount: 1000 }
+        ],
+        sampleAnswer: "（借方）給料 10,000円 ／ （貸方）普通預金 7,000円、社会保険料預り金 2,000円、所得税預り金 1,000円（※「預り金」での処理も正解）",
+        explanation: "会社が負担する給料の総額は、手取り7,000円＋社会保険料2,000円＋源泉所得税1,000円＝10,000円です。従業員から天引き（控除）した社会保険料と源泉所得税は、後日会社が納付するため「預り金（社会保険料預り金・所得税預り金）」として負債（貸方）に計上します。"
+      },
+      {
+        id: 4,
+        text: "社会保険料8,000円が普通預金から引落された。なお、このうち、個人負担分は3,800円、残金は会社負担分である。",
+        initialRows: 2,
+        debit: [
+          { validAccounts: ["社会保険料預り金", "預り金"], amount: 3800 },
+          { validAccounts: ["法定福利費"], amount: 4200 }
+        ],
+        credit: [{ validAccounts: ["普通預金"], amount: 8000 }],
+        sampleAnswer: "（借方）社会保険料預り金（または預り金） 3,800円、法定福利費 4,200円 ／ （貸方）普通預金 8,000円",
+        explanation: "従業員（個人）負担分3,800円は、給料支給時に預かっていた「社会保険料預り金（預り金）」の減少として借方に記入します。残額の会社負担分（8,000円 − 3,800円 ＝ 4,200円）は、会社の費用である「法定福利費」として借方に記入します。"
+      },
+      {
+        id: 5,
+        text: "長期借入金3,000円を利息500円とともに当座預金より返済した。",
+        initialRows: 2,
+        debit: [
+          { validAccounts: ["長期借入金"], amount: 3000 },
+          { validAccounts: ["支払利息"], amount: 500 }
+        ],
+        credit: [{ validAccounts: ["当座預金"], amount: 3500 }],
+        sampleAnswer: "（借方）長期借入金 3,000円、支払利息 500円 ／ （貸方）当座預金 3,500円",
+        explanation: "借入金を返済したため負債の減少として「長期借入金」3,000円を借方に、あわせて支払った利息は費用の発生として「支払利息」500円を借方に記入します。合計3,500円が当座預金から減少します。"
+      },
+      {
+        id: 6,
+        text: "売掛金が普通預金口座に8,500円入金となった。なお、銀行手数料500円が当方負担として差引かれている。",
+        initialRows: 2,
+        debit: [
+          { validAccounts: ["普通預金"], amount: 8500 },
+          { validAccounts: ["支払手数料"], amount: 500 }
+        ],
+        credit: [{ validAccounts: ["売掛金"], amount: 9000 }],
+        sampleAnswer: "（借方）普通預金 8,500円、支払手数料 500円 ／ （貸方）売掛金 9,000円",
+        explanation: "回収された売掛金の総額は、入金額8,500円＋振込手数料500円＝9,000円です。当方負担の振込手数料は「支払手数料」（費用）として借方に記入し、資産である「売掛金」9,000円を貸方で減少させます。"
+      }
+    ];
+
+    function q3CreateEntryRowHTML(qId, side) {
+      return `
+        <div class="entry-row flex items-center gap-1.5 mb-2">
+          <input type="text" placeholder="勘定科目を入力" oninput="updateAllProgress()" class="account-input flex-1 min-w-0 bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:border-indigo-500 transition">
+          <div class="relative w-28 sm:w-32 shrink-0">
+            <input type="number" min="0" step="1" placeholder="金額" oninput="updateAllProgress()" class="amount-input w-full bg-white border border-slate-300 rounded-lg pl-2 pr-6 py-2 text-right text-xs sm:text-sm font-mono font-semibold text-slate-800 focus:outline-none focus:border-indigo-500 transition">
+            <span class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">円</span>
+          </div>
+          <button type="button" onclick="q3RemoveEntryRow(this, ${qId}, '${side}')" title="この行を削除" class="text-slate-400 hover:text-rose-500 p-1.5 rounded-lg hover:bg-rose-50 transition shrink-0">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function q3RenderJournals() {
+      const container = document.getElementById("q3-journal-container");
+      container.innerHTML = "";
+
+      Q3_JOURNAL_QUESTIONS.forEach((q) => {
+        let initialDebitRows = "";
+        let initialCreditRows = "";
+        for (let i = 0; i < q.initialRows; i++) {
+          initialDebitRows += q3CreateEntryRowHTML(q.id, "debit");
+          initialCreditRows += q3CreateEntryRowHTML(q.id, "credit");
+        }
+
+        const cardHTML = `
+          <div id="q3-j-card-${q.id}" class="border-2 border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50 transition-colors duration-300">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex items-start gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${q.id}</span>
+                <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">${q.text}</p>
+              </div>
+              <span id="q3-j-status-${q.id}" class="hidden shrink-0 text-xs font-bold px-3 py-1 rounded-full"></span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="flex flex-col justify-between md:border-r md:border-slate-200 md:pr-4">
+                <div>
+                  <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-2.5">
+                    <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">借方（左側）</span>
+                    <span class="text-xs text-slate-400">勘定科目 / 金額</span>
+                  </div>
+                  <div id="q3-debit-rows-${q.id}" class="space-y-1">
+                    ${initialDebitRows}
+                  </div>
+                </div>
+                <button type="button" onclick="q3AddEntryRow(${q.id}, 'debit')" class="mt-2 w-full py-1.5 border border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-500 hover:text-indigo-600 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1">
+                  <i class="fa-solid fa-plus"></i> 借方の行を追加
+                </button>
+              </div>
+
+              <div class="flex flex-col justify-between pt-3 md:pt-0 border-t md:border-t-0 border-slate-200">
+                <div>
+                  <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-2.5">
+                    <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded">貸方（右側）</span>
+                    <span class="text-xs text-slate-400">勘定科目 / 金額</span>
+                  </div>
+                  <div id="q3-credit-rows-${q.id}" class="space-y-1">
+                    ${initialCreditRows}
+                  </div>
+                </div>
+                <button type="button" onclick="q3AddEntryRow(${q.id}, 'credit')" class="mt-2 w-full py-1.5 border border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-500 hover:text-indigo-600 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1">
+                  <i class="fa-solid fa-plus"></i> 貸方の行を追加
+                </button>
+              </div>
+            </div>
+
+            <div id="q3-j-exp-${q.id}" class="hidden mt-4 rounded-xl p-4 text-xs sm:text-sm space-y-2 border">
+              <div class="font-bold flex items-center gap-1.5" id="q3-j-exp-title-${q.id}"></div>
+              <div class="bg-white/80 p-2.5 rounded-lg border border-slate-200/80 font-medium text-slate-800">
+                <span class="text-xs font-bold text-slate-500 block mb-0.5">【正解例】</span>
+                ${q.sampleAnswer}
+              </div>
+              <p class="text-slate-700 leading-relaxed">${q.explanation}</p>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML("beforeend", cardHTML);
+      });
+    }
+
+    window.q3AddEntryRow = function(qId, side) {
+      const container = document.getElementById(`q3-${side}-rows-${qId}`);
+      if (container.children.length >= 6) {
+        showToast("行数は最大6行まで追加できます。");
+        return;
+      }
+      container.insertAdjacentHTML("beforeend", q3CreateEntryRowHTML(qId, side));
+    };
+
+    window.q3RemoveEntryRow = function(btnElement, qId, side) {
+      const container = document.getElementById(`q3-${side}-rows-${qId}`);
+      if (container.children.length <= 1) {
+        const row = btnElement.closest(".entry-row");
+        row.querySelector(".account-input").value = "";
+        row.querySelector(".amount-input").value = "";
+        updateAllProgress();
+        showToast("入力内容をクリアしました（最低1行は必要です）。");
+        return;
+      }
+      btnElement.closest(".entry-row").remove();
+      updateAllProgress();
+    };
+
+    function q3CheckSideMatch(userEntries, expectedEntries) {
+      const filteredUser = userEntries.filter(e => e.account !== "" || e.amount > 0);
+      if (filteredUser.length === 0) return false;
+      for (const entry of filteredUser) {
+        if (entry.account === "" || isNaN(entry.amount) || entry.amount <= 0) {
+          return false;
+        }
+      }
+
+      const aggregatedUser = [];
+      filteredUser.forEach(item => {
+        const existing = aggregatedUser.find(x => x.account === item.account);
+        if (existing) {
+          existing.amount += item.amount;
+        } else {
+          aggregatedUser.push({ account: item.account, amount: item.amount });
+        }
+      });
+
+      if (aggregatedUser.length !== expectedEntries.length) return false;
+
+      const used = new Array(aggregatedUser.length).fill(false);
+      function backtrack(expIdx) {
+        if (expIdx === expectedEntries.length) return true;
+        const exp = expectedEntries[expIdx];
+        for (let i = 0; i < aggregatedUser.length; i++) {
+          if (!used[i]) {
+            const usr = aggregatedUser[i];
+            if (exp.validAccounts.includes(usr.account) && usr.amount === exp.amount) {
+              used[i] = true;
+              if (backtrack(expIdx + 1)) return true;
+              used[i] = false;
+            }
+          }
+        }
+        return false;
+      }
+      return backtrack(0);
+    }
+
+    function q3CountAnswered() {
+      let count = 0;
+      Object.keys(Q3_PART1_ANSWERS).forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value.trim().length > 0) count++;
+      });
+      Q3_JOURNAL_QUESTIONS.forEach(q => {
+        const dRows = document.getElementById(`q3-debit-rows-${q.id}`);
+        const cRows = document.getElementById(`q3-credit-rows-${q.id}`);
+        if (!dRows || !cRows) return;
+        const hasInput = Array.from(dRows.querySelectorAll(".account-input, .amount-input")).some(i => i.value.trim() !== "") ||
+                         Array.from(cRows.querySelectorAll(".account-input, .amount-input")).some(i => i.value.trim() !== "");
+        if (hasInput) count++;
+      });
+      return count;
+    }
+
+    function gradeQ3(silent = false) {
+      q3State.graded = true;
+      let score = 0;
+
+      // Part 1
+      Object.keys(Q3_PART1_ANSWERS).forEach(id => {
+        const inputEl = document.getElementById(id);
+        const fbEl = document.getElementById(`fb-${id}`);
+        const correctVal = Q3_PART1_ANSWERS[id];
+        const userVal = inputEl.value.trim();
+
+        fbEl.classList.remove("hidden", "text-emerald-600", "text-rose-600");
+        inputEl.classList.remove("border-slate-300", "border-emerald-500", "border-rose-500", "bg-emerald-50", "bg-rose-50");
+
+        if (userVal === correctVal) {
+          score++;
+          inputEl.classList.add("border-emerald-500", "bg-emerald-50");
+          fbEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> 正解！`;
+          fbEl.classList.add("text-emerald-600");
+        } else {
+          inputEl.classList.add("border-rose-500", "bg-rose-50");
+          fbEl.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> 正解: ${correctVal}`;
+          fbEl.classList.add("text-rose-600");
+        }
+      });
+      document.getElementById("q3-part1-explanation").classList.remove("hidden");
+
+      // Part 2
+      Q3_JOURNAL_QUESTIONS.forEach(q => {
+        const debitContainer = document.getElementById(`q3-debit-rows-${q.id}`);
+        const creditContainer = document.getElementById(`q3-credit-rows-${q.id}`);
+
+        const userDebit = Array.from(debitContainer.querySelectorAll(".entry-row")).map(row => ({
+          account: row.querySelector(".account-input").value.trim(),
+          amount: parseInt(row.querySelector(".amount-input").value, 10) || 0
+        }));
+
+        const userCredit = Array.from(creditContainer.querySelectorAll(".entry-row")).map(row => ({
+          account: row.querySelector(".account-input").value.trim(),
+          amount: parseInt(row.querySelector(".amount-input").value, 10) || 0
+        }));
+
+        const isDebitOk = q3CheckSideMatch(userDebit, q.debit);
+        const isCreditOk = q3CheckSideMatch(userCredit, q.credit);
+        const isCorrect = isDebitOk && isCreditOk;
+
+        const cardEl = document.getElementById(`q3-j-card-${q.id}`);
+        const statusEl = document.getElementById(`q3-j-status-${q.id}`);
+        const expEl = document.getElementById(`q3-j-exp-${q.id}`);
+        const expTitleEl = document.getElementById(`q3-j-exp-title-${q.id}`);
+
+        cardEl.classList.remove("border-slate-200", "border-emerald-400", "border-rose-400", "bg-slate-50/50", "bg-emerald-50/20", "bg-rose-50/20");
+        statusEl.classList.remove("hidden", "bg-emerald-100", "text-emerald-800", "bg-rose-100", "text-rose-800");
+        expEl.classList.remove("hidden", "bg-emerald-50/70", "border-emerald-200", "bg-rose-50/70", "border-rose-200");
+
+        if (isCorrect) {
+          score++;
+          cardEl.classList.add("border-emerald-400", "bg-emerald-50/20");
+          statusEl.classList.add("bg-emerald-100", "text-emerald-800");
+          statusEl.innerHTML = `<i class="fa-solid fa-check mr-1"></i>正解`;
+          expEl.classList.add("bg-emerald-50/70", "border-emerald-200");
+          expTitleEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> <span class="text-emerald-800">素晴らしい！正解です</span>`;
+        } else {
+          cardEl.classList.add("border-rose-400", "bg-rose-50/20");
+          statusEl.classList.add("bg-rose-100", "text-rose-800");
+          statusEl.innerHTML = `<i class="fa-solid fa-xmark mr-1"></i>不正解`;
+          expEl.classList.add("bg-rose-50/70", "border-rose-200");
+
+          let hint = "";
+          if (!isDebitOk && isCreditOk) hint = "（借方に誤りがあります）";
+          else if (isDebitOk && !isCreditOk) hint = "（貸方に誤りがあります）";
+          expTitleEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> <span class="text-rose-800">惜しい！不正解です ${hint}</span>`;
+        }
+      });
+
+      if (!silent) {
+        showToast(`第3問の採点完了: ${score} / 11 問正解`);
+      }
+      return score;
+    }
+
+    // =========================================================================
+    // DATA & LOGIC FOR QUESTION 4 (好みに関する適正検査: 3問)
+    // =========================================================================
+    const Q4_QUESTIONS = [
+      {
+        id: "q1",
+        number: 1,
+        title: "好きな色を順番に3つ選択してください。",
+        options: [
+          { label: "ピンク", swatch: "#f472b6", border: "#ec4899" },
+          { label: "青", swatch: "#3b82f6", border: "#2563eb" },
+          { label: "白", swatch: "#ffffff", border: "#cbd5e1" },
+          { label: "紫", swatch: "#9333ea", border: "#7e22ce" },
+          { label: "茶", swatch: "#78350f", border: "#451a03" },
+          { label: "赤", swatch: "#ef4444", border: "#dc2626" }
+        ]
+      },
+      {
+        id: "q2",
+        number: 2,
+        title: "以下の6つの中から、好きな言葉を順番に3つ選択してください。",
+        options: [
+          { label: "愛情" },
+          { label: "安定" },
+          { label: "かっこよさ" },
+          { label: "自由" },
+          { label: "こだわり" },
+          { label: "強さ" }
+        ]
+      },
+      {
+        id: "q3",
+        number: 3,
+        title: "以下の6つの中から、好きな言葉を順番に3つ選択してください。",
+        options: [
+          { label: "ハワイアン" },
+          { label: "水族館" },
+          { label: "ランニング" },
+          { label: "社交" },
+          { label: "情報" },
+          { label: "リズム" }
+        ]
+      }
+    ];
+
+    const Q4_RANK_LABELS = ["1番目に好き", "2番目に好き", "3番目に好き"];
+    const Q4_RANK_BADGE_STYLES = [
+      "bg-amber-500 text-white",
+      "bg-slate-500 text-white",
+      "bg-orange-700 text-white"
+    ];
+
+    const q4State = {
+      answers: {
+        q1: [null, null, null],
+        q2: [null, null, null],
+        q3: [null, null, null]
+      },
+      showValidation: false
+    };
+
+    function q4IsComplete(qId) {
+      return q4State.answers[qId].every(v => v !== null);
+    }
+
+    function q4CountCompleted() {
+      return Q4_QUESTIONS.filter(q => q4IsComplete(q.id)).length;
+    }
+
+    function q4ToggleOption(qId, label) {
+      const ranks = q4State.answers[qId];
+      const existingIdx = ranks.indexOf(label);
+      if (existingIdx !== -1) {
+        ranks[existingIdx] = null;
+      } else {
+        const emptyIdx = ranks.indexOf(null);
+        if (emptyIdx !== -1) {
+          ranks[emptyIdx] = label;
+        } else {
+          showToast("3つまで選択できます。変更する場合は選択済みの項目をタップして解除してください。");
+          return;
+        }
+      }
+      q4RenderQuestions();
+      updateAllProgress();
+    }
+
+    function q4RenderQuestions() {
+      const container = document.getElementById("q4-questions-container");
+      container.innerHTML = "";
+
+      Q4_QUESTIONS.forEach((q) => {
+        const ranks = q4State.answers[q.id];
+        const complete = q4IsComplete(q.id);
+        const invalid = q4State.showValidation && !complete;
+
+        const card = document.createElement("div");
+        card.id = `q4-card-${q.id}`;
+        card.className = `bg-white rounded-2xl border p-5 sm:p-6 shadow-sm transition-colors ${
+          invalid ? "border-rose-400 ring-2 ring-rose-100" : complete ? "border-emerald-300" : "border-slate-200"
+        }`;
+
+        const header = document.createElement("div");
+        header.className = "flex items-start justify-between gap-3 mb-4";
+        header.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-bold shrink-0 mt-0.5 ${
+              complete ? "bg-emerald-100 text-emerald-700" : invalid ? "bg-rose-100 text-rose-700" : "bg-indigo-50 text-indigo-700"
+            }">${q.number}</span>
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${q.title}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">タップした順に 1番目 → 2番目 → 3番目 として選択されます</p>
+            </div>
+          </div>
+        `;
+        card.appendChild(header);
+
+        const slotsWrap = document.createElement("div");
+        slotsWrap.className = "grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5";
+        ranks.forEach((val, idx) => {
+          const slot = document.createElement("div");
+          slot.className = `rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2 text-sm ${
+            val ? "bg-indigo-50/70 border-indigo-200" : "bg-slate-50 border-dashed border-slate-300"
+          }`;
+
+          const left = document.createElement("div");
+          left.className = "flex items-center gap-2 min-w-0";
+          const badge = document.createElement("span");
+          badge.className = `text-[11px] font-bold px-2 py-0.5 rounded-md shrink-0 ${
+            val ? Q4_RANK_BADGE_STYLES[idx] : "bg-slate-200 text-slate-600"
+          }`;
+          badge.textContent = `${idx + 1}位`;
+
+          const text = document.createElement("span");
+          text.className = `truncate font-medium ${val ? "text-slate-900" : "text-slate-400 text-xs"}`;
+          text.textContent = val || Q4_RANK_LABELS[idx];
+
+          left.appendChild(badge);
+          left.appendChild(text);
+          slot.appendChild(left);
+
+          if (val) {
+            const clearBtn = document.createElement("button");
+            clearBtn.type = "button";
+            clearBtn.className = "w-6 h-6 rounded-md text-slate-400 hover:text-rose-600 hover:bg-white flex items-center justify-center text-sm font-bold transition-colors shrink-0";
+            clearBtn.textContent = "×";
+            clearBtn.addEventListener("click", () => {
+              q4State.answers[q.id][idx] = null;
+              q4RenderQuestions();
+              updateAllProgress();
+            });
+            slot.appendChild(clearBtn);
+          }
+          slotsWrap.appendChild(slot);
+        });
+        card.appendChild(slotsWrap);
+
+        const optionsGrid = document.createElement("div");
+        optionsGrid.className = "grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3";
+        q.options.forEach((opt) => {
+          const rankIdx = ranks.indexOf(opt.label);
+          const isSelected = rankIdx !== -1;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `option-card relative rounded-xl border p-3.5 text-left flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+            isSelected
+              ? "border-indigo-500 bg-indigo-50/50 shadow-sm"
+              : "border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50"
+          }`;
+
+          const labelWrap = document.createElement("div");
+          labelWrap.className = "flex items-center gap-2.5 min-w-0";
+
+          if (opt.swatch) {
+            const dot = document.createElement("span");
+            dot.className = "w-5 h-5 rounded-full shrink-0 border";
+            dot.style.backgroundColor = opt.swatch;
+            dot.style.borderColor = opt.border;
+            labelWrap.appendChild(dot);
+          }
+
+          const labelSpan = document.createElement("span");
+          labelSpan.className = `font-semibold text-sm sm:text-base truncate ${isSelected ? "text-indigo-950" : "text-slate-800"}`;
+          labelSpan.textContent = opt.label;
+          labelWrap.appendChild(labelSpan);
+
+          btn.appendChild(labelWrap);
+
+          if (isSelected) {
+            const badge = document.createElement("span");
+            badge.className = `text-xs font-bold px-2 py-0.5 rounded-full shrink-0 ${Q4_RANK_BADGE_STYLES[rankIdx]}`;
+            badge.textContent = `${rankIdx + 1}位`;
+            btn.appendChild(badge);
+          }
+
+          btn.addEventListener("click", () => q4ToggleOption(q.id, opt.label));
+          optionsGrid.appendChild(btn);
+        });
+        card.appendChild(optionsGrid);
+
+        if (invalid) {
+          const err = document.createElement("p");
+          err.className = "mt-3 text-xs font-medium text-rose-600";
+          err.textContent = "あと " + ranks.filter(v => v === null).length + " つ選択してください。";
+          card.appendChild(err);
+        }
+
+        container.appendChild(card);
+      });
+
+      const banner = document.getElementById("q4-validation-banner");
+      if (q4State.showValidation && q4CountCompleted() < Q4_QUESTIONS.length) {
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // UNIFIED PROGRESS, GRADING, RESET & EXPORT
+    // =========================================================================
+    function updateAllProgress() {
+      const c1 = q1CountAnswered();
+      const c2 = q2CountAnswered();
+      const c3 = q3CountAnswered();
+      const c4 = q4CountCompleted();
+
+      document.getElementById("q1ProgressBadge").textContent = `回答: ${c1} / 19 問`;
+      document.getElementById("q2ProgressBadge").textContent = `回答: ${c2} / 6 問`;
+      document.getElementById("q3ProgressBadge").textContent = `回答: ${c3} / 11 問`;
+      document.getElementById("q4ProgressBadge").textContent = `回答: ${c4} / 3 問`;
+
+      const totalDone = c1 + c2 + c3 + c4;
+      const totalItems = 19 + 6 + 11 + 3; // 39
+      const pct = Math.round((totalDone / totalItems) * 100);
+
+      document.getElementById("globalProgressLabel").textContent = `全体進捗: ${totalDone} / ${totalItems} 項目`;
+      document.getElementById("globalProgressBar").style.width = `${pct}%`;
+      document.getElementById("globalProgressPercent").textContent = `${pct}%`;
+    }
+
+    function clearCandidateNameError() {
+      const card = document.getElementById("sec-candidate");
+      const input = document.getElementById("candidateName");
+      const err = document.getElementById("candidateNameError");
+      if (card) {
+        card.classList.remove("border-rose-400", "ring-2", "ring-rose-100");
+        card.classList.add("border-slate-200");
+      }
+      if (input) {
+        input.classList.remove("border-rose-400", "bg-rose-50/40");
+        input.classList.add("border-slate-300");
+      }
+      if (err) err.classList.add("hidden");
+    }
+
+    function gradeAllSections() {
+      // Validate candidate name first
+      const nameInput = document.getElementById("candidateName");
+      const candidateNameVal = (nameInput?.value || "").trim();
+      if (!candidateNameVal) {
+        const card = document.getElementById("sec-candidate");
+        const err = document.getElementById("candidateNameError");
+        if (card) {
+          card.classList.remove("border-slate-200");
+          card.classList.add("border-rose-400", "ring-2", "ring-rose-100");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        if (nameInput) {
+          nameInput.classList.remove("border-slate-300");
+          nameInput.classList.add("border-rose-400", "bg-rose-50/40");
+          nameInput.focus({ preventScroll: true });
+        }
+        if (err) err.classList.remove("hidden");
+        showToast("採点を行うには、最初にお名前（氏名）を入力してください");
+        return;
+      }
+      clearCandidateNameError();
+
+      // Question 4 is optional for grading
+      q4State.showValidation = false;
+      q4RenderQuestions();
+
+      const s1 = gradeQ1(true);
+      const s2 = gradeQ2(true);
+      const s3 = gradeQ3(true);
+      const totalScore = s1 + s2 + s3;
+      const maxScore = 36;
+      const pct = Math.round((totalScore / maxScore) * 100);
+
+      document.getElementById("subScoreQ1").textContent = `${s1} / 19`;
+      document.getElementById("subScoreQ2").textContent = `${s2} / 6`;
+      document.getElementById("subScoreQ3").textContent = `${s3} / 11`;
+      document.getElementById("unifiedScoreNum").textContent = totalScore;
+
+      const candidateName = (document.getElementById("candidateName")?.value || "").trim();
+      const namePrefix = candidateName ? `${candidateName} さんの` : "";
+      const banner = document.getElementById("unifiedResultBanner");
+      const badge = document.getElementById("unifiedScoreBadge");
+      const title = document.getElementById("unifiedResultTitle");
+      const msg = document.getElementById("unifiedResultMessage");
+
+      banner.classList.remove("hidden");
+
+      if (pct >= 90) {
+        badge.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex flex-col items-center justify-center font-bold shrink-0 bg-emerald-100 text-emerald-800";
+        title.textContent = `${namePrefix}素晴らしい成績です！（正答率 ${pct}%）`;
+        msg.textContent = q4CountCompleted() === Q4_QUESTIONS.length ? `採点対象 ${maxScore}問中 ${totalScore}問正解し、適正検査も完了しました。` : `採点対象 ${maxScore}問中 ${totalScore}問正解しました。`;
+      } else if (pct >= 70) {
+        badge.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex flex-col items-center justify-center font-bold shrink-0 bg-indigo-100 text-indigo-800";
+        title.textContent = `${namePrefix}採点結果：合格ライン突破です（正答率 ${pct}%）`;
+        msg.textContent = `${maxScore}問中 ${totalScore}問正解しました。各問題の解説を確認しましょう。`;
+      } else {
+        badge.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex flex-col items-center justify-center font-bold shrink-0 bg-amber-100 text-amber-800";
+        title.textContent = `${namePrefix}採点・回答確定が完了しました（正答率 ${pct}%）`;
+        msg.textContent = `${maxScore}問中 ${totalScore}問正解しました。正答と解説を確認して復習できます。`;
+      }
+
+      // Populate and show the completion ("お疲れ様でした。") page
+      document.getElementById("completionTotalScore").textContent = `${totalScore} / ${maxScore}点（正答率 ${pct}%）`;
+      document.getElementById("completionSubQ1").textContent = `${s1} / 19`;
+      document.getElementById("completionSubQ2").textContent = `${s2} / 6`;
+      document.getElementById("completionSubQ3").textContent = `${s3} / 11`;
+      const subtitleEl = document.getElementById("completionSubtitle");
+      if (candidateName) {
+        subtitleEl.textContent = `${candidateName} さんのご回答を受け付け、採点が完了しました。`;
+      } else {
+        subtitleEl.textContent = "ご回答ありがとうございました。すべての採点・回答の確定が完了しました。";
+      }
+
+      showCompletionPage();
+      showToast(`総合採点が完了しました！（${totalScore} / ${maxScore}点）`);
+    }
+
+    function showCompletionPage() {
+      document.getElementById("examContent").classList.add("hidden");
+      document.getElementById("examHeaderNav").classList.add("hidden");
+      document.getElementById("completionPage").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showExamReviewPage() {
+      document.getElementById("completionPage").classList.add("hidden");
+      document.getElementById("examContent").classList.remove("hidden");
+      document.getElementById("examHeaderNav").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function initExam() {
+      document.getElementById("completionPage").classList.add("hidden");
+      document.getElementById("examContent").classList.remove("hidden");
+      document.getElementById("examHeaderNav").classList.remove("hidden");
+      document.getElementById("unifiedResultBanner").classList.add("hidden");
+
+      // Q1 Reset
+      q1State.quizItems = q1ShuffleChoices(Q1_QUESTIONS);
+      q1State.userAnswers = {};
+      q1State.graded = false;
+      q1State.filterMode = "all";
+      q1State.passageCollapsed = false;
+      const q1PassageBody = document.getElementById("q1PassageBody");
+      const q1TogglePassageBtn = document.getElementById("q1TogglePassageBtn");
+      const q1FilterControls = document.getElementById("q1FilterControls");
+      if (q1PassageBody) q1PassageBody.classList.remove("hidden");
+      if (q1TogglePassageBtn) q1TogglePassageBtn.textContent = "折りたたむ";
+      if (q1FilterControls) q1FilterControls.classList.add("hidden");
+      q1RenderPassage();
+      q1RenderQuestions();
+
+      // Q2 Reset
+      q2State.shuffledChoices = [...Q2_INITIAL_CHOICES].sort(() => Math.random() - 0.5);
+      q2State.userAnswers = [null, null, null, null, null, null];
+      q2State.activeSlotIndex = 0;
+      q2State.graded = false;
+      q2RenderSentence();
+      q2RenderWordBank();
+
+      // Q3 Reset
+      q3State.graded = false;
+      Object.keys(Q3_PART1_ANSWERS).forEach(id => {
+        const inputEl = document.getElementById(id);
+        const fbEl = document.getElementById(`fb-${id}`);
+        inputEl.value = "";
+        inputEl.classList.remove("border-emerald-500", "border-rose-500", "bg-emerald-50", "bg-rose-50");
+        inputEl.classList.add("border-slate-300");
+        fbEl.classList.add("hidden");
+      });
+      document.getElementById("q3-part1-explanation").classList.add("hidden");
+      q3RenderJournals();
+
+      // Q4 Reset
+      q4State.answers = {
+        q1: [null, null, null],
+        q2: [null, null, null],
+        q3: [null, null, null]
+      };
+      q4State.showValidation = false;
+      q4RenderQuestions();
+
+      updateAllProgress();
+    }
+
+    function copyAllResults() {
+      const s1 = Q1_QUESTIONS.filter(q => q1IsCorrect(q.id)).length;
+      const s2 = Q2_BLANKS.filter(b => q2State.userAnswers[b.id] === b.answer).length;
+      const s3 = gradeQ3(true);
+      const total = s1 + s2 + s3;
+
+      const lines = [
+        `【入社試験 総合テスト 結果】`,
+        `氏名: ${(document.getElementById("candidateName")?.value || "").trim() || "未記入"}`,
+        `総合スコア: ${total} / 36 問正解 (${Math.round((total / 36) * 100)}%)`,
+        `・第1問（漢字・読みがな）: ${s1} / 19`,
+        `・第2問（経営理念穴埋め）: ${s2} / 6`,
+        `・第3問（簿記・財務諸表＆仕訳）: ${s3} / 11`,
+        ``,
+        `--- 第1問 漢字・読みがな ---`
+      ];
+
+      q1State.quizItems.forEach(q => {
+        const ok = q1IsCorrect(q.id);
+        const u = q1GetUserAnswerText(q.id) || "未回答";
+        const ans = q1GetCorrectAnswerText(q.id);
+        lines.push(`${q.id}. ${q.prompt} -> ${u} [${ok ? "正解" : "不正解 / 正答: " + ans}]`);
+      });
+
+      lines.push(``, `--- 第2問 経営理念穴埋め ---`);
+      Q2_BLANKS.forEach(b => {
+        const u = q2State.userAnswers[b.id] || "未回答";
+        const ok = u === b.answer;
+        lines.push(`(${b.id + 1}) ${u} [${ok ? "正解" : "不正解 / 正答: " + b.answer}]`);
+      });
+
+      lines.push(``, `--- 第3問 簿記（財務諸表穴埋め） ---`);
+      Object.keys(Q3_PART1_ANSWERS).forEach((id, idx) => {
+        const u = document.getElementById(id).value.trim() || "未回答";
+        const ans = Q3_PART1_ANSWERS[id];
+        lines.push(`①〜⑤ (${idx + 1}): ${u} [${u === ans ? "正解" : "不正解 / 正答: " + ans}]`);
+      });
+
+      lines.push(``, `--- 第4問 好みに関する適正検査 ---`);
+      Q4_QUESTIONS.forEach(q => {
+        const r = q4State.answers[q.id];
+        lines.push(`Q4-${q.number}. ${q.title}`);
+        lines.push(`  1位: ${r[0] || "未選択"} / 2位: ${r[1] || "未選択"} / 3位: ${r[2] || "未選択"}`);
+      });
+
+      const text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("全セクションの採点・回答結果をコピーしました");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("全セクションの採点・回答結果をコピーしました");
+      } catch (e) {
+        showToast("コピーに失敗しました");
+      }
+      document.body.removeChild(ta);
+    }
+
+    
+
+    function downloadAllCsv() {
+      const candidateName = (document.getElementById("candidateName")?.value || "").trim() || "未記入";
+      const rows = [
+        ["受験者情報", "氏名", "お名前", candidateName, ""],
+        ["大問", "設問番号", "問題・項目", "回答", "正誤・順位"]
+      ];
+
+      q1State.quizItems.forEach(q => {
+        const u = q1GetUserAnswerText(q.id);
+        const ans = q1GetCorrectAnswerText(q.id);
+        const ok = q1IsCorrect(q.id) ? "正解" : `不正解(正答:${ans})`;
+        rows.push(["第1問_漢字読み", `1-${q.id}`, q.prompt, u, ok]);
+      });
+
+      Q2_BLANKS.forEach(b => {
+        const u = q2State.userAnswers[b.id] || "";
+        const ok = u === b.answer ? "正解" : `不正解(正答:${b.answer})`;
+        rows.push(["第2問_経営理念", `2-${b.id + 1}`, `空欄(${b.id + 1})`, u, ok]);
+      });
+
+      Object.keys(Q3_PART1_ANSWERS).forEach((id, idx) => {
+        const u = document.getElementById(id).value.trim();
+        const ans = Q3_PART1_ANSWERS[id];
+        const ok = u === ans ? "正解" : `不正解(正答:${ans})`;
+        rows.push(["第3問_簿記財務諸表", `3-1-${idx + 1}`, `空欄(${idx + 1})`, u, ok]);
+      });
+
+      Q4_QUESTIONS.forEach(q => {
+        const r = q4State.answers[q.id];
+        rows.push(["第4問_適正検査", `4-${q.number}`, q.title, `1位:${r[0] || ""} / 2位:${r[1] || ""} / 3位:${r[2] || ""}`, "適正検査回答"]);
+      });
+
+      const csvContent = "\uFEFF" + rows.map(row =>
+        row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")
+      ).join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "comprehensive_exam_result.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("総合結果CSVをダウンロードしました");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    // Q1 Controls
+    document.getElementById("q1TogglePassageBtn").addEventListener("click", () => {
+      q1State.passageCollapsed = !q1State.passageCollapsed;
+      const body = document.getElementById("q1PassageBody");
+      const btn = document.getElementById("q1TogglePassageBtn");
+      if (q1State.passageCollapsed) {
+        body.classList.add("hidden");
+        btn.textContent = "表示する";
+      } else {
+        body.classList.remove("hidden");
+        btn.textContent = "折りたたむ";
+      }
+    });
+
+    document.getElementById("q1FilterAllBtn").addEventListener("click", () => {
+      q1State.filterMode = "all";
+      q1UpdateFilterButtons();
+      q1RenderQuestions();
+    });
+
+    document.getElementById("q1FilterWrongBtn").addEventListener("click", () => {
+      q1State.filterMode = "wrong";
+      q1UpdateFilterButtons();
+      q1RenderQuestions();
+    });
+
+    // Q2 Controls
+
+    // Candidate Name Controls
+    document.getElementById("candidateName").addEventListener("input", (e) => {
+      if (e.target.value.trim().length > 0) {
+        clearCandidateNameError();
+      }
+    });
+
+    // Q3 Controls
+    document.querySelectorAll(".q3-p1-input").forEach(el => {
+      el.addEventListener("input", updateAllProgress);
+    });
+
+    // Global Submit & Export Controls
+    document.getElementById("unifiedSubmitBtn").addEventListener("click", gradeAllSections);
+    document.getElementById("copyAllResultBtn").addEventListener("click", copyAllResults);
+    document.getElementById("downloadAllCsvBtn").addEventListener("click", downloadAllCsv);
+    document.getElementById("completionReviewBtn").addEventListener("click", showExamReviewPage);
+    document.getElementById("backToCompletionBtn").addEventListener("click", showCompletionPage);
+
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initExam();
+    });
+  </script>
+</body>
+</html>
